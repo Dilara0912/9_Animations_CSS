@@ -1,11 +1,17 @@
 // TODO: write code here
 
-// comment this to pass build
-const unusedVariable = "variable";
+// Находим все кнопки collapsible на странице
+const buttons = document.querySelectorAll(".collapsible__button");
 
-// for demonstration purpose only
-export default function demo(value) {
-  return `Demo: ${value}`;
-}
+// Для каждой кнопки добавляем обработчик
+buttons.forEach((button) => {
+  button.addEventListener("click", function () {
+    // Находим родительский .collapsible
+    const collapsible = this.closest(".collapsible");
+    // Находим внутри него блок с содержимым
+    const content = collapsible.querySelector(".collapsible__content");
 
-console.log("app.js included");
+    // Переключаем класс open
+    content.classList.toggle("open");
+  });
+});
